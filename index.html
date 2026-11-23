@@ -11,7 +11,7 @@
     default-src 'none';
     script-src  'self' 'unsafe-inline' https://cdn.jsdelivr.net;
     style-src   'self' 'unsafe-inline';
-    connect-src 'self' https://statsapi.mlb.com https://naotokashihara-ops.github.io;
+    connect-src 'self' https://statsapi.mlb.com;
     img-src     'self' data: https:;
     font-src    'self';
     frame-ancestors 'none';
@@ -21,8 +21,8 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>大谷翔平 – 成績トラッカー</title>
   <!-- SRI hash で CDN スクリプトの改ざんを検知 -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"
-          integrity="sha384-e6cc9LaIG7xZ3XD5B+jtr1NhTWPQGQdRCh6xiZ+ZFUtWCpg4ycv3Sh+SkZoopvUY"
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"
+          integrity="sha384-Emf5ZVIUiarAdhkgtqK+5/Z5qIvM6QoVrS+qAVtfyZVuD5lIHrac0me485+Antp0"
           crossorigin="anonymous"></script>
   <style>
     :root {
@@ -2338,8 +2338,8 @@ function renderJPStats({ batStats, pitStats }) {
   const fmtAvg = v => typeof v === 'number' ? v.toFixed(3) : (v ?? '.---');
   const fmtEra = v => typeof v === 'number' ? v.toFixed(2) : (v ?? '-.--');
   const noData = (ja, cols) =>
-    `<tr><td style="font-weight:700;color:var(--gold)">${ja}</td>`+
-    `<td colspan="${cols}" style="text-align:center;color:var(--muted);font-size:.78rem">データなし</td></tr>`;
+    `<tr><td style="font-weight:700;color:var(--gold)">${esc(ja)}</td>`+
+    `<td colspan="${+cols}" style="text-align:center;color:var(--muted);font-size:.78rem">データなし</td></tr>`;
 
   // 打者表
   document.getElementById('jpBatTable').innerHTML = `
