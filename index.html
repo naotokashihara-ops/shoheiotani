@@ -228,15 +228,6 @@
     .card-leader strong { color:var(--text); }
     .card-leader-sm { font-size:.58rem; }
 
-    /* Skeleton */
-    .skeleton {
-      background: linear-gradient(90deg, var(--card2) 25%, var(--border) 50%, var(--card2) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.2s infinite;
-      border-radius: 4px;
-    }
-    @keyframes shimmer { 0% { background-position:200% 0 } 100% { background-position:-200% 0 } }
-
     /* ── Standings ── */
     .standings-card {
       background: var(--card); border: 1px solid var(--border);
@@ -324,13 +315,6 @@
     .next-game-info { font-size: .82rem; color: var(--text); line-height: 1.6; }
     .next-game-info span { color: var(--muted); }
 
-    /* ── Two-column ── */
-    .two-col {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 20px; margin-bottom: 28px;
-    }
-    @media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } }
-
     /* ── 4-chart grid ── */
     .charts-4grid {
       display: grid; grid-template-columns: 1fr 1fr;
@@ -383,26 +367,6 @@
       color: var(--muted); cursor: pointer; transition: all .15s;
     }
     .tab.active { background: var(--gold); color: #001f4d; border-color: var(--gold); }
-
-    /* ── Progress bars ── */
-    .prog-row { margin-bottom: 14px; }
-    .prog-header { display: flex; justify-content: space-between; font-size: .78rem; margin-bottom: 5px; }
-    .prog-bar { height: 6px; background: var(--border); border-radius: 4px; overflow: hidden; }
-    .prog-fill { height: 100%; border-radius: 4px; width: 0%; transition: width .9s ease; }
-
-    /* ── Awards ── */
-    .awards-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px; margin-bottom: 28px;
-    }
-    .award-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px 18px;
-      display: flex; align-items: flex-start; gap: 12px;
-    }
-    .award-icon { font-size: 1.6rem; flex-shrink: 0; }
-    .award-name { font-size: .82rem; font-weight: 700; }
-    .award-year { font-size: .72rem; color: var(--muted); margin-top: 2px; }
 
     /* ── Source badge ── */
     .source-badge {
@@ -767,19 +731,6 @@ const FALLBACK = {
   },
 };
 
-const AWARDS = [
-  { icon:'🏆', name:'MVP (AL)', years:'2021, 2023' },
-  { icon:'🏆', name:'MVP (NL)', years:'2024, 2025' },
-  { icon:'🌟', name:'AL 新人王', years:'2018' },
-  { icon:'⚾', name:'MLB オールスター', years:'2021–2025' },
-  { icon:'🥇', name:'WBC 優勝 (MVP)', years:'2023' },
-  { icon:'💍', name:'ワールドシリーズ優勝', years:'2024, 2025' },
-  { icon:'🏅', name:'本塁打王', years:'2024 (54HR), 2025 (55HR)' },
-  { icon:'📜', name:'シルバースラッガー賞', years:'2021–2024' },
-  { icon:'🎯', name:'ゴールドグラブ賞', years:'2023, 2024' },
-  { icon:'👑', name:'二刀流 全MLB選出', years:'2021, 2022' },
-];
-
 /* ══════════════════════════════════════
    MLB STATS API
 ══════════════════════════════════════ */
@@ -1027,7 +978,6 @@ function render(data, source) {
   fetchNLRankings(year).then(rankings => buildAndRenderCards(bat, pit, rankings));
 
   renderTable(currentTableMode, career);
-  renderAwards();
   renderCharts(); // placeholder — trend charts populated after game log fetch
 }
 
@@ -1999,19 +1949,6 @@ function renderTable(mode, career) {
         <td class="hl g">${typeof r.whip === 'number' ? r.whip.toFixed(2) : esc(r.whip)}</td>
       </tr>`).join('')}</tbody></table>`;
   }
-}
-
-/* ══════════════════════════════════════
-   AWARDS
-══════════════════════════════════════ */
-function renderAwards() {
-  const el = document.getElementById('awardsGrid');
-  if (!el) return; // 要素が存在しない場合はスキップ
-  el.innerHTML = AWARDS.map(a => `
-    <div class="award-card">
-      <div class="award-icon">${a.icon}</div>
-      <div><div class="award-name">${a.name}</div><div class="award-year">${a.years}</div></div>
-    </div>`).join('');
 }
 
 /* ══════════════════════════════════════
